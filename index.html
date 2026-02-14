@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="NavBengaluru - AI-powered smart routing for Bangalore. Get optimized routes based on comfort, road quality, and real-time conditions.">
+    <title>NavBengaluru - Smart Routes for Bangalore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="header-content">
+                <h1>NavBengaluru - Smart Routes for Bangalore</h1>
+                <p>AI-powered routing that optimizes for comfort, not just speed</p>
+            </div>
+        </header>
+
+        <div class="container">
+            <section id="inputSection" class="input-section">
+                <h2>Plan Your Route</h2>
+                <div class="input-group">
+                    <label for="startInput">📍 Start Location</label>
+                    <input id="startInput" type="text" placeholder="Enter starting point in Bangalore"
+                        autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="endInput">🏁 Destination</label>
+                    <input id="endInput" type="text" placeholder="Enter destination in Bangalore" autocomplete="off">
+                </div>
+                <button id="analyzeBtn" class="btn-primary" onclick="analyzeRoutes()">Analyze Routes</button>
+            </section>
+
+            <div id="loadingState" class="loading" style="display:none;">
+                <div class="spinner"></div>
+                <p id="loadingText">Analyzing road conditions with Gemini AI...</p>
+            </div>
+
+            <section id="filterSection" class="filter-section" style="display:none;">
+                <h3>🔍 Filter Routes</h3>
+                <div class="filter-controls">
+                    <label class="filter-checkbox">
+                        <input type="checkbox" id="avoidNarrow">
+                        <span class="filter-label"><span class="filter-icon">🚗</span> Avoid narrow lanes (&lt; 5 m
+                            width)</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" id="monsoonSafe">
+                        <span class="filter-label"><span class="filter-icon">🌧️</span> Monsoon-safe routes only</span>
+                    </label>
+                    <label class="filter-checkbox">
+                        <input type="checkbox" id="twoWheeler">
+                        <span class="filter-label"><span class="filter-icon">🏍️</span> Two-wheeler friendly (no
+                            highways)</span>
+                    </label>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn-secondary" onclick="applyFilters()">Apply Filters</button>
+                    <button class="btn-ghost" onclick="resetFilters()">Reset</button>
+                </div>
+                <p id="filterCount" class="filter-result-count"></p>
+            </section>
+
+            <section id="resultsSection" class="results-section" style="display:none;">
+                <div class="results-grid">
+                    <div class="map-container">
+                        <div id="map"></div>
+                        <div id="mapLegend" class="map-legend" style="display:none;">
+                            <h4>Road Quality</h4>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background:#10b981;"></span>
+                                <span>Good (8-10)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background:#f59e0b;"></span>
+                                <span>Moderate (5-7)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background:#ef4444;"></span>
+                                <span>Poor (1-4)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cards-container">
+                        <h3>Route Options</h3>
+                        <div id="routeCards"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Config (API keys) – loaded first -->
+    <script src="config.js"></script>
+    <script src="maps.js"></script>
+    <script src="gemini.js"></script>
+    <script src="weather.js"></script>
+    <script src="main.js"></script>
+
+    <!-- Dynamically load Google Maps using the key from config.js -->
+    <script>
+        (function () {
+            const key = (typeof CONFIG !== 'undefined' && CONFIG.MAPS_API_KEY)
+                ? CONFIG.MAPS_API_KEY
+                : 'MISSING_KEY';
+            const s = document.createElement('script');
+            s.src = 'https://maps.googleapis.com/maps/api/js?key=' + key +
+                '&libraries=places,geometry&callback=initMap';
+            s.async = true;
+            s.defer = true;
+            document.body.appendChild(s);
+        })();
+    </script>
+</body>
+
+</html>
